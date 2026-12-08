@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)https://vn123.blog/setup_pkgs/h5-download/lp.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>download</title>
+    <style>
+        .telegram-float{position:fixed;right:24px;top:50%;z-index:1000;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25a5e6;color:#fff;box-shadow:0 4px 14px #0003;transition:background-color .2s ease,transform .2s ease;text-decoration:none;transform:translateY(-50%)}
+        .telegram-float svg{width:30px;height:30px;fill:currentColor}
+        .telegram-float:hover,.telegram-float:focus-visible{background:#0879d9;color:#fff;transform:translateY(-50%) scale(1.06)}
+        @media(max-width:600px){.telegram-float{right:14px;width:50px;height:50px}}
+        </style>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            min-width: 100vw;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            cursor: pointer;
+            background: url('./h5.jpg') no-repeat center center;
+            background-size: cover;
+            animation: bg-animate 8s ease-in-out infinite alternate;
+            filter: brightness(1.1) contrast(1.2) saturate(1.2);
+        }
+
+        @keyframes bg-animate {
+            0% {
+                background-position: 50% 50%;
+                transform: scale(1);
+            }
+
+            50% {
+                background-position: 54% 46%;
+                transform: scale(1.04);
+            }
+
+            100% {
+                background-position: 50% 50%;
+                transform: scale(1);
+            }
+        }
+
+        .download-btn {
+            position: absolute;
+            left: 50%;
+            top: 80%;
+            transform: translate(-50%, -50%);
+            padding: 16px 48px;
+            font-size: 1.5rem;
+            color: #fff;
+            background: #ff4d4f;
+            border: none;
+            border-radius: 32px;
+            cursor: pointer;
+            z-index: 1;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .download-btn {
+                font-size: 2rem;
+                padding: 20px 64px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                width: 430px;
+                height: 932px;
+                left: calc(50% - 215px);
+                top: calc(50% - 466px);
+                border-radius: 24px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+                overflow: hidden;
+                background: url('./h5.jpg') no-repeat center center;
+                background-size: cover;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" onclick="checkAndDownload()"></div>
+<script>
+
+        function checkAndDownload() {
+            const iosUrl = "https://app.adjust.com/242qxzlg";
+//188cm            const iosUrl = "https://app.adjust.com/1yui9lmh?redirect=https%3A%2F%2Fapps.apple.com%2Fvn%2Fapp%2Fid6760461084%3Fl%3Dvi";
+//            const androidUrl = "https://188cmclub.com/app/188cm-release.apk";
+            const androidUrl = 'https://app.adjust.com/1pi158ci?redirect=https%3A%2F%2Fvn123.blog%2Fsetup_pkgs%2FVN123-release.apk';
+	    const ua = navigator.userAgent || "";
+            const platform = navigator.platform || "";
+            const touchPoints = navigator.maxTouchPoints || 0;
+
+            const isIOS =
+                /iPad|iPhone|iPod/i.test(ua) ||
+                (platform === "MacIntel" && touchPoints > 1);
+
+            const isAndroid = /Android/i.test(ua);
+
+            // ===== Mobile device: auto detect OS and redirect =====
+            if (isIOS) {
+                window.location.href = iosUrl;
+                return;
+            }
+
+            if (isAndroid) {
+                window.location.href = androidUrl;
+                return;
+            }
+
+            // ===== Desktop: manual selection =====
+            const input = prompt("Vui lòng nhập loại tải xuống: IOS hoặc ANDROID");
+            if (!input) return;
+
+            const type = input.trim().toUpperCase();
+
+            if (type === "IOS") {
+                window.location.href = iosUrl;
+            } else if (type === "ANDROID") {
+                window.location.href = androidUrl;
+            } else {
+                alert("Vui lòng nhập đúng: IOS hoặc ANDROID");
+            }
+        }
+        </script>
+
+
+
+
+
+
+<a class="telegram-float" href="https://t.me/c_vn123" target="_blank" rel="nofollow noopener noreferrer" aria-label="Liên hệ CSKH qua Telegram" title="Liên hệ CSKH qua Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.4 18.6 19c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.8.4l.3-4.5 8.2-7.4c.4-.4-.1-.6-.6-.2L7.5 13.2 3.2 11.9c-.9-.3-.9-.9.2-1.3L20.1 4c.8-.3 1.8.2 1.6.4Z"></path></svg></a>
+
+</body></html>
